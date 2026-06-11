@@ -15,12 +15,20 @@
            include_once(ABSPATH . 'wp-admin/includes/file.php');$creds = request_filesystem_credentials( site_url() );
            wp_filesystem($creds);
        }
+       // Verify nonce for security
+       if (!isset($_POST['ums_delete_nonce']) || !wp_verify_nonce($_POST['ums_delete_nonce'], 'ums_delete_action')) {
+           return;
+       }
        if(isset($_POST['ums_delete']))
        {
            if($wp_filesystem->exists(WP_CONTENT_DIR . '/ums_info.log'))
            {
                $wp_filesystem->delete(WP_CONTENT_DIR . '/ums_info.log');
            }
+       }
+       // Verify nonce for delete_rules action
+       if (!isset($_POST['ums_delete_rules_nonce']) || !wp_verify_nonce($_POST['ums_delete_rules_nonce'], 'ums_delete_rules_action')) {
+           return;
        }
        if(isset($_POST['ums_delete_rules']))
        {
@@ -41,9 +49,17 @@
                }
            }
        }
+       // Verify nonce for restore_defaults action
+       if (!isset($_POST['ums_restore_defaults_nonce']) || !wp_verify_nonce($_POST['ums_restore_defaults_nonce'], 'ums_restore_defaults_action')) {
+           return;
+       }
        if(isset($_POST['ums_restore_defaults']))
        {
            ums_activation_callback(true);
+       }
+       // Verify nonce for delete_all action
+       if (!isset($_POST['ums_delete_all_nonce']) || !wp_verify_nonce($_POST['ums_delete_all_nonce'], 'ums_delete_all_action')) {
+           return;
        }
        if(isset($_POST['ums_delete_all']))
        {
@@ -154,6 +170,7 @@
          </div>
          <hr/>
          <form method="post" onsubmit="return confirm('<?php echo esc_html__('Are you sure you want to clear the running list?', 'ultimate-manga-scraper');?>');">
+            <?php wp_nonce_field('ums_delete_rules_action', 'ums_delete_rules_nonce'); ?>
             <input name="ums_delete_rules" type="submit" title="<?php echo esc_html__('Caution! This is for debugging purpose only!', 'ultimate-manga-scraper');?>" value="<?php echo esc_html__('Clear Running Rules List', 'ultimate-manga-scraper');?>">
          </form>
       </div>
@@ -172,7 +189,10 @@
                </div>
             </h3>
             <hr/>
-            <form method="post" onsubmit="return confirm('<?php echo esc_html__('Are you sure you want to restore the default plugin settings?', 'ultimate-manga-scraper');?>');"><input name="ums_restore_defaults" type="submit" value="<?php echo esc_html__('Restore Plugin Default Settings', 'ultimate-manga-scraper');?>"></form>
+            <form method="post" onsubmit="return confirm('<?php echo esc_html__('Are you sure you want to restore the default plugin settings?', 'ultimate-manga-scraper');?>');">
+               <?php wp_nonce_field('ums_restore_defaults_action', 'ums_restore_defaults_nonce'); ?>
+               <input name="ums_restore_defaults" type="submit" value="<?php echo esc_html__('Restore Plugin Default Settings', 'ultimate-manga-scraper');?>">
+            </form>
          </div>
          <br/>
          <hr class="cr_special_hr"/>
@@ -188,7 +208,10 @@
                </div>
             </h3>
             <hr/>
-            <form method="post" onsubmit="return confirm('<?php echo esc_html__('Are you sure you want to delete all generated posts? This can take a while, please wait until it finishes.', 'ultimate-manga-scraper');?>');"><input name="ums_delete_all" type="submit" value="<?php echo esc_html__('Delete All Generated Posts', 'ultimate-manga-scraper');?>"></form>
+            <form method="post" onsubmit="return confirm('<?php echo esc_html__('Are you sure you want to delete all generated posts? This can take a while, please wait until it finishes.', 'ultimate-manga-scraper');?>');">
+               <?php wp_nonce_field('ums_delete_all_action', 'ums_delete_all_nonce'); ?>
+               <input name="ums_delete_all" type="submit" value="<?php echo esc_html__('Delete All Generated Posts', 'ultimate-manga-scraper');?>">
+            </form>
          </div>
          <br/>
          <hr class="cr_special_hr"/>
@@ -218,6 +241,7 @@
       </div>
       <hr/>
       <form method="post" onsubmit="return confirm('<?php echo esc_html__('Are you sure you want to delete all logs?', 'ultimate-manga-scraper');?>');">
+         <?php wp_nonce_field('ums_delete_action', 'ums_delete_nonce'); ?>
          <input name="ums_delete" type="submit" value="<?php echo esc_html__('Delete Logs', 'ultimate-manga-scraper');?>">
       </form>
    </div>

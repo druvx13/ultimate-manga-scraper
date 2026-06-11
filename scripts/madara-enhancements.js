@@ -42,7 +42,6 @@ jQuery(document).ready(function($) {
                 }
             },
             error: function(xhr, status, error) {
-                console.error('AJAX Error:', status, error); // Log the error to the console
                 alert('Failed to save URL: ' + error); // Display error message
             }
         });
@@ -111,7 +110,6 @@ jQuery(document).ready(function($) {
 
     // Function to perform search via AJAX
     function performSearch(query, type, page) {
-        console.log("Performing search with query:", query, "type:", type, "page:", page);
         $.ajax({
             url: madaraEnhancements.ajaxUrl,
             method: 'POST',
@@ -123,7 +121,6 @@ jQuery(document).ready(function($) {
                 page: page
             },
             success: function(response) {
-                console.log("Search response:", response);
                 if (response.success) {
                     var results = response.data;
                     if (results.length === 0) {
@@ -148,12 +145,10 @@ jQuery(document).ready(function($) {
                     // Check if more results need to be loaded
                     checkAndLoadMoreResults(results.length);
                 } else {
-                    console.error('Search failed:', response.data);
                     alert('Search failed: ' + response.data); // Display error message
                 }
             },
             error: function(xhr, status, error) {
-                console.error('AJAX Error:', status, error); // Log the error to the console
                 alert('Search failed: ' + error); // Display error message
             }
         });
@@ -161,7 +156,6 @@ jQuery(document).ready(function($) {
 
     // Function to fetch more manga via AJAX
     function fetchMoreManga(page, query = '', type = '') {
-        console.log("Fetching more manga with query:", query, "type:", type, "page:", page);
         $.ajax({
             url: madaraEnhancements.ajaxUrl,
             method: 'POST',
@@ -173,7 +167,6 @@ jQuery(document).ready(function($) {
                 _ajax_nonce: madaraEnhancements.nonce
             },
             success: function(response) {
-                console.log("Fetch more response:", response);
                 if (response.success) {
                     var mangaList = response.data;
                     if (mangaList.length === 0) {
@@ -195,12 +188,10 @@ jQuery(document).ready(function($) {
                     // Check if more results need to be loaded
                     checkAndLoadMoreResults(mangaList.length);
                 } else {
-                    console.error('Failed to load more manga:', response.data);
                     alert('Failed to load more manga: ' + response.data); // Display error message
                 }
             },
             error: function(xhr, status, error) {
-                console.error('AJAX Error:', status, error); // Log the error to the console
                 alert('Failed to load more manga: ' + error); // Display error message
             }
         });
@@ -245,7 +236,6 @@ jQuery(document).ready(function($) {
         var formData = form.serialize(); // Serialize the form data
         var row = form.closest('tr'); // Get the parent row of the form
 
-        console.log("Adding manga:", formData); // Log form data for debugging
 
         // Add manga via AJAX
         $.ajax({
@@ -253,7 +243,6 @@ jQuery(document).ready(function($) {
             method: 'POST',
             data: formData + '&action=add_manga&_ajax_nonce=' + madaraEnhancements.nonce,
             success: function(response) {
-                console.log("Add manga response:", response); // Log response for debugging
                 if (response.success) {
                     alert('Manga added successfully!'); // Display success message
                     row.remove(); // Remove the row from the table
@@ -262,12 +251,10 @@ jQuery(document).ready(function($) {
                     // Check if more results need to be loaded
                     checkAndLoadMoreResults(0); // Pass 0 since we removed one row
                 } else {
-                    console.error('Failed to add manga:', response.data);
                     alert('Failed to add manga: ' + response.data); // Display error message
                 }
             },
             error: function(xhr, status, error) {
-                console.error('AJAX Error:', status, error); // Log the error to the console
                 alert('Failed to add manga: ' + error); // Display error message
             }
         });
