@@ -155,7 +155,7 @@
                      echo ums_expand_rules_generic_manga($hu);
                      if(isset($_GET['ums_page']))
                      {
-                         $current_page = $_GET['ums_page'];
+                         $current_page = intval($_GET['ums_page']);
                      }
                      else
                      {

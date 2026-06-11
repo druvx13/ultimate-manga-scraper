@@ -7,7 +7,7 @@ if ( !class_exists( 'CodeRevoDashboard' ) ) {
 		function __construct( ) {
 			add_action('wp_dashboard_setup', array( $this, 'add_dashboard_widget' ) );
 			add_action('wp_user_dashboard_setup', array( $this, 'add_dashboard_widget' ) );
-			add_action('wp_newtwork_dashboard_setup', array( $this, 'add_dashboard_widget' ) );
+			add_action('wp_network_dashboard_setup', array( $this, 'add_dashboard_widget' ) );
 		}
 
 		function add_dashboard_widget() {
@@ -104,7 +104,7 @@ if ( !class_exists( 'CodeRevoNewsDashboard' ) ) {
 		function __construct( ) {
 			add_action('wp_dashboard_setup', array( $this, 'add_dashboard_widget' ) );
 			add_action('wp_user_dashboard_setup', array( $this, 'add_dashboard_widget' ) );
-			add_action('wp_newtwork_dashboard_setup', array( $this, 'add_dashboard_widget' ) );
+			add_action('wp_network_dashboard_setup', array( $this, 'add_dashboard_widget' ) );
 		}
 
 		function add_dashboard_widget() {

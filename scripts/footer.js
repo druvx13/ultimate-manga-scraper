@@ -55,7 +55,7 @@ function deletePostsManual(number, type, typeId)
             }
         }).fail( function(xhr) 
         {
-            console.log('Error occured in processing: ' + xhr.statusText + ' - please check plugin\'s \'Activity and Logging\' menu for details.');
+//console.log('Error occured in processing: ' + xhr.statusText + ' - please check plugin\'s \'Activity and Logging\' menu for details.');
             document.getElementById("run_img" + number).src= mycustomsettings.plugin_dir_url + "images/failed.gif";
         });
     } else {
@@ -88,7 +88,7 @@ function runNowManual(number, typeId, automate)
         jQuery.post(ajaxurl, data, function(response) {
             if(response.trim() == 'CloudFlare')
             {
-                console.log('CloudFlare retry request: ' + automate + ".");
+//console.log('CloudFlare retry request: ' + automate + ".");
                 automate++;
                 ums_sleepFor(5000);
                 runNowManual(number, typeId, automate);
@@ -123,7 +123,7 @@ function runNowManual(number, typeId, automate)
             else
             {
                 document.getElementById("run_img" + number).src= mycustomsettings.plugin_dir_url + "images/failed.gif";
-                console.log('Unrecoverable error: "' + xhr.statusText + '" in loop: ' + automate);
+//console.log('Unrecoverable error: "' + xhr.statusText + '" in loop: ' + automate);
             }
         });
     } else {

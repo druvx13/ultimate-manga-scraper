@@ -88,7 +88,7 @@ If you need help with the plugin, please check our [knowledge base](//coderevolu
 ## Changelog
 
 ### 2.0.3
-- Added Nulled Version.
+- Bugfixes and performance improvements.
 
 ### 2.0.2
 - Bugfixes and performance improvements.
